@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Osim Shulamite Amarajah | AI Creator</title>
+
+  <meta name="description" content="AI content creation, video production, UGC-style brand content, and visual storytelling.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #111210;
+      --paper: #eeece6;
+      --accent: #b8a889;
+      --muted: #aaa99f;
+      --line: rgba(238,236,230,.15);
+      --card: #1a1b18;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    section {
+      padding: 85px 7%;
+      scroll-margin-top: 85px;
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 20px;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 38px;
+    }
+
+    .alternate {
+      background: #171815;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      background: rgba(17,18,16,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 15px 7%;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: "Fraunces", serif;
+      font-size: 15px;
+      white-space: nowrap;
+      color:lightcoral;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* BUTTONS */
+
+    .button-row {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 21px;
+      border: 1px solid var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .button:hover {
+      opacity: .85;
+      transform: translateY(-2px);
+    }
+
+    /* HOME */
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6.5vw, 76px);
+      margin: 18px 0 24px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 590px;
+      margin-bottom: 25px;
+    }
+
+    .hero-image {
+      min-height: 440px;
+      overflow: hidden;
+      background: #25251f;
+      border: 1px solid var(--line);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+      font-style: var(--paper);
+    }
+
+    .about-text p + p {
+      margin-top: 15px;
+    }
+
+    .specialties {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .specialty {
+      padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .specialty h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .specialty p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PROJECT CARDS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 280px));
+      gap: 22px;
+      justify-self: start;
+      align-items: stretch;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      transition: .25s;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .thumbnail {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #292923;
+      flex-shrink: 0;
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .10s;
+    }
+
+    .project-card:hover .thumbnail img {
+      transform: scale(1.04);
+    }
+
+    .play-button {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 4px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 22px;
+    }
+
+    .card-content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .category {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card-content h3 {
+      font-family: "Fraunces", serif;
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 9px;
+    }
+
+    .card-content p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .watch-link {
+      color:darkgoldenrod;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill {
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .skill span {
+      display: block;
+      color: var(--accent);
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+
+    /* CONTACT */
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: clamp(25px, 5vw, 55px);
+    }
+
+    .contact-box p.description {
+      color: var(--muted);
+      max-width: 650px;
+      margin-top: 12px;
+    }
+
+    .contact-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 50%;
+      transition: .25s;
+    }
+
+    .contact-icon:hover {
+      background: var(--accent);
+      color: var(--ink);
+      transform: translateY(-3px);
+    }
+
+    .contact-icon svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 7%;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 900px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero {
+        gap: 25px;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 6%;
+      }
+
+      .navbar {
+        padding: 14px 6%;
+      }
+
+      .nav-links {
+        gap: 10px 14px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 50px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero-image,
+      .hero-image img {
+        min-height: 340px;
+        height: 340px;
+      }
+
+      .about-grid,
+      .specialties,
+      .certificate-grid,
+      .project-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="nav-inner">
+
+      <a href="#home" class="logo">Shully AI<span class="accent"></span></a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">My Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+
+      <div>
+        <p class="section-label">AI Video Creator</p>
+
+        <h1>
+          Bringing ideas to life through
+          <span class="accent">AI.</span>
+        </h1>
+
+        <p class="hero-description">
+          I create scroll-stopping AI-powered videos from AI UGC,
+          AI advertisements, and AI movies that turn ideas into
+          engaging digital experiences. I combine creative direction
+          with AI tools to bring concepts to life.
+        </p>
+
+        <div class="button-row">
+          <a class="button primary" href="#projects">Explore My Work</a>
+          <a class="button" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://drive.google.com/thumbnail?id=1rno94s14_siZFZPuQ5HV2pNGrehQ3ZZF&sz=w1200"
+          alt="The creator's portrait"
+          loading="eager">
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="alternate">
+
+      <div class="about-grid">
+        <div>
+          <p class="section-label">A Little About Me</p>
+          <h2>SHULLY.<br><span class="accent"></span></h2>
+        </div>
+
+        <div class="about-text">
+          <p>
+            I'm Osim Shulamite Amarajah, an AI Creator
+            who creates engaging digital experiences with artificial
+            intelligence.
+          </p>
+
+          <p>
+            My work includes creating scroll-stopping AI-generated
+            videos, AI UGC, advertisements, visual concepts, and
+            cinematic storytelling. I enjoy developing ideas from
+            concept to finished content using AI tools and video-editing
+            techniques, finding new ways to help brands, creators, and
+            digital projects communicate their ideas visually.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+
+      <p class="section-label">Selected Projects</p>
+      <h2>Creative <span class="accent">Projects</span></h2>
+
+      <p class="section-intro">
+        A selection of projects demonstrating my approach to AI
+        storytelling, lifestyle advertising, and educational content.
+      </p>
+
+      <div class="project-grid">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+          <a class="thumbnail"
+             
+             target="_blank" rel="noopener noreferrer">
+
+            <img
+            src="https://drive.google.com/thumbnail?id=1P4BKlbY0Up5xeKQ5DUSN-6w_QC8i3bfl&sz=w1200"
+              alt="AI REALISTIC CHARACTERS"
+              loading="lazy">
+
+            <span class="play-button">▶</span>
+          </a>
+
+          <div class="card-content">
+            <div class="category">Cinematic Storytelling</div>
+            <h3>Realistic Characters</h3>
+            <p>
+             A realistic cinematic video showcasing everyday couple interactions through visual storytelling.
+            Creative considerations:
+
+             - Realistic character generation <br>
+             - Camera angles and framing <br>
+             - Facial expressions and body language <br>
+             - Lighting and scene continuity <br>
+
+            </p>
+            <a class="watch-link"
+            href="https://drive.google.com/file/d/1P4BKlbY0Up5xeKQ5DUSN-6w_QC8i3bfl/preview"
+            target="_blank" rel="noopener noreferrer">
+             <h1>Watch Video→</h1> 
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+          <a class="thumbnail"
+             target="_blank" rel="noopener noreferrer">
+
+            <img
+              src="https://drive.google.com/thumbnail?id=13eTEMUwvK9x1I9toFHPAumZUiAv88lbE&sz=w1200"
+              alt="3D ANIMATED AD"
+              loading="lazy">
+
+            <span class="play-button">▶</span>
+          </a>
+
+          <div class="card-content">
+            <div class="category">3D Animated Advert</div>
+            <h3>Glovo AD</h3>
+            <p>
+              A promotional video presenting food delivery as a convenient solution to everyday ordering challenges.
+              Creative considerations:
+
+            - Advertising concept and storytelling <br>
+            - Camera angles and scene composition <br>
+            - Brand colours and visual identity <br>
+            - Text overlays and product presentation <br>
+
+            </p>
+            <a class="watch-link"
+            href="https://drive.google.com/file/d/13eTEMUwvK9x1I9toFHPAumZUiAv88lbE/preview"
+               target="_blank" rel="noopener noreferrer">
+              <h1>Watch Video→</h1>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card">
+          <a class="thumbnail"
+             target="_blank" rel="noopener noreferrer">
+
+            <img
+              src="https://drive.google.com/thumbnail?id=1KB-dZU3LPZD0OOQv5mhmRxK8tNUDGjvC&sz=w1200"
+              alt="Kids' educational AI video"
+              loading="lazy">
+
+            <span class="play-button">▶</span>
+          </a>
+
+          <div class="card-content">
+            <div class="category">Educational Content</div>
+            <h3>Kids’ Educational Video</h3>
+            <p>
+           A colourful educational animation designed to make learning enjoyable for children.
+           Creative considerations:
+
+          - Character design and animation <br>
+          - Camera angles and scene composition <br>
+          - Colour, lighting and environment <br>
+          - Character expressions and visual continuity <br>
+            </p>
+            <a class="watch-link"
+               href="https://drive.google.com/file/d/1KB-dZU3LPZD0OOQv5mhmRxK8tNUDGjvC/preview"
+               target="_blank" rel="noopener noreferrer">
+              <h1>Watch Video→</h1>
+            </a>
+          </div>
+        </article>
+         <!-- PROJECT 4 -->
+        <article class="project-card">
+          <a class="thumbnail"
+             target="_blank" rel="noopener noreferrer">
+
+            <img
+            src="https://drive.google.com/thumbnail?id=1XgECS4NbgCKklF9WjS1-IMH0fbwXJRHh&sz=w1200"
+              alt="ANIMATED Promotion"
+              loading="lazy">
+
+            <span class="play-button">▶</span>
+          </a>
+
+          <div class="card-content">
+            <div class="category">Animated Promotion</div>
+            <h3>Animated promo</h3>
+            <p>
+            A 3D animated promotional video using character interaction and conversation to introduce an AI video creation course.
+
+            Creative considerations:
+
+          - Character design and consistency <br>
+          - Camera angles and framing <br>
+          - Facial expressions and interaction <br>
+          - Environment, lighting and message presentation <br>
+            </p>
+            <a class="watch-link"
+            href="https://drive.google.com/file/d/1XgECS4NbgCKklF9WjS1-IMH0fbwXJRHh/preview"
+               target="_blank" rel="noopener noreferrer">
+              <h1>Watch Video→</h1>
+            </a>
+          </div>
+        </article>
+
+
+     
+          </article>
+         <!-- PROJECT 5 -->
+        <article class="project-card">
+          <a class="thumbnail"
+             target="_blank" rel="noopener noreferrer">
+
+            <img
+              src="https://drive.google.com/thumbnail?id=1hTUCiZ8ZP2Koc3yELa632oPWeBbNyYUn&sz=w1200"
+              alt="MILE 3"
+              loading="lazy">
+
+            <span class="play-button">▶</span>
+          </a>
+
+          <div class="card-content">
+            <div class="category">Realistic AI Cinematic Video</div>
+            <h3>Cinematic Video</Video></h3>
+            <p>
+              A realistic AI-generated cinematic video capturing the everyday energy of Mile 3, Port Harcourt, through an unexpected roadside encounter.
+            Creative considerations:
+
+          - Realistic Nigerian street environment and details <br>
+          - Character design and visual storytelling <br>
+          - Natural expressions, dialogue and interactions<br>
+          - Cinematic camera movements and lighting <br>
+            </p>
+            <a class="watch-link"
+              href="https://drive.google.com/file/d/1hTUCiZ8ZP2Koc3yELa632oPWeBbNyYUn/preview"
+               target="_blank" rel="noopener noreferrer">
+              <h1>Watch Video→</h1>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- SKILLS -->
+    <section id="skills" class="alternate">
+
+      <p class="section-label">Tools & Capabilities</p>
+      <h2>Creative <span class="accent">Toolkit</span></h2>
+
+      <p class="section-intro">
+        AI tools and editing applications I use while developing
+        digital content and creative concepts.
+      </p>
+
+      <div class="skills-grid">
+
+        <div class="skill">Seedance 2.5, Flow AI, Wan 3.0
+          <span>AI video generation</span>
+        </div>
+
+        <div class="skill">Nano Banana Pro
+          <span>AI visual creation</span>
+        </div>
+
+        <div class="skill">Flow Music AI
+          <span>AI-assisted music creation</span>
+        </div>
+
+        <div class="skill">CapCut and DaVinci Resolve
+          <span>Video editing</span>
+        </div>
+
+        <div class="skill">ElevenLabs
+          <span>AI voice generation</span>
+        </div>
+
+        <div class="skill">ChatGPT & Claude
+          <span>Research and creative planning</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+      <div class="contact-box">
+
+        <p class="section-label">Let's Work Together</p>
+
+        <h2>
+          Have a creative idea<br>
+          <span class="accent">in mind?</span>
+        </h2>
+
+        <p class="description">
+          I'm open to opportunities involving AI content creation,
+          AI video production, UGC-style brand content, and visual
+          storytelling. Feel free to reach out.
+        </p>
+
+        <!-- CLICKABLE CONTACT ICONS -->
+        <div class="contact-icons" aria-label="Contact links">
+
+          <!-- EMAIL ICON -->
+          <a
+            class="contact-icon"
+            href="mailto:shulamiteosim55@gmail.com"
+            aria-label="Email Shulamite"
+            title="Email">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+
+            <span class="sr-only">Email</span>
+          </a>
+
+          <!-- LINKEDIN ICON -->
+          <a
+            class="contact-icon"
+            href="https://www.linkedin.com/in/osim-shulamite-739528355/"
+            aria-label="Visit Shulamite's LinkedIn profile"
+            title="LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9v10"></path>
+              <path d="M5 5.5v.1"></path>
+              <path d="M10 19v-6a4 4 0 0 1 8 0v6"></path>
+              <path d="M10 10v9"></path>
+            </svg>
+
+            <span class="sr-only">LinkedIn</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© <span id="year"></span> Osim Shulamite Amarajah</span>
+    <span>AI Creator · Visual Storyteller</span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</html>
